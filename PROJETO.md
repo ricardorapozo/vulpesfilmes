@@ -5548,16 +5548,21 @@ Votorantim…). **Traduções aguardando revisão do usuário.**
 - **`functions/_middleware.js`** também reescreve as tags de
   compartilhamento de `/en/projeto`, com `titulo_en` e a descrição
   "Vulpes — from thought to image."
-- **Link de idioma**: "english"/"português" no menu (ao lado de
-  instagram, mesma `.social`) e "English"/"Português" no rodapé
-  (`.rodape-idioma`, embaixo do e-mail). Aponta pra mesma página no
-  outro idioma. A página de projeto não tem link de idioma — ela não
-  tem menu nem rodapé.
+- **Seletor de idioma "PT | EN"** (`.idioma`, `css/base.css`): os dois
+  sempre visíveis, o atual cheio (`<span aria-current>`, sem link) e o
+  outro + a barra com opacidade .45. No menu, numa linha própria logo
+  abaixo de `.social` (some junto com ela quando o submenu de diretores
+  abre); no rodapé, embaixo do e-mail. O link aponta pra mesma página
+  no outro idioma. Primeira versão (só na prévia) era um link solto
+  "english"/"português" ao lado do instagram — trocado depois do
+  retorno do usuário: "ficou muito solto ali... parece que vai entrar
+  alguma piada sobre português". A página de projeto não tem seletor —
+  ela não tem menu nem rodapé.
 - **`hreflang`** (pt-BR, en-GB, x-default → português) no `<head>` da
   home, das páginas de diretor e do time, nos dois idiomas.
 - **Scripts e CSS alterados ganharam `?v=1.23`** em todas as páginas
   (`helpers`, `projetos`, `feed`, `projeto`, `video-modal`,
-  `photo-modal`, `panel`, `layout.css`) — mesma lição da V1.22: sem
+  `photo-modal`, `panel`, `base.css`, `layout.css`) — mesma lição da V1.22: sem
   mudar a URL, o navegador misturaria HTML novo com JS velho por até
   4h.
 - **Regra daqui pra frente: toda mudança de texto fixo em uma página

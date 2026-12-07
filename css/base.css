@@ -306,8 +306,10 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 .panel--menu.is-directors-open > ul > li > a,
 .panel--menu.is-directors-open > .social,
+.panel--menu.is-directors-open > .idioma,
 .panel--menu:has(.menu-toggle[aria-expanded='true']) > ul > li > a,
-.panel--menu:has(.menu-toggle[aria-expanded='true']) > .social {
+.panel--menu:has(.menu-toggle[aria-expanded='true']) > .social,
+.panel--menu:has(.menu-toggle[aria-expanded='true']) > .idioma {
   display: none;
 }
 
@@ -389,6 +391,34 @@ html.is-photo-open .projeto-voltar { display: none; }
   margin-top: 18px;
   font-variation-settings: 'wdth' 175, 'wght' 600;
   font-size: 19px;
+}
+
+/* V1.23: seletor de idioma "PT | EN" — os dois sempre visíveis, o
+   atual (`aria-current`, sem link) cheio e o outro + a barra
+   apagados. Linha própria no menu, embaixo de `.social` ("português"
+   solto ao lado do instagram "parece que vai entrar alguma piada"), e
+   dentro de `.rodape-col` no rodapé. Opacidade em vez de cor: funciona
+   igual sobre o `--hue` do menu e sobre o preto do rodapé. */
+.idioma {
+  display: flex;
+  align-items: baseline;
+  gap: .45em;
+}
+
+.panel--menu .idioma {
+  margin-top: 10px;
+  font-variation-settings: 'wdth' 175, 'wght' 600;
+  font-size: 19px;
+}
+
+.idioma a,
+.idioma__sep {
+  opacity: .45;
+}
+
+.idioma a:hover,
+.idioma a:focus-visible {
+  opacity: 1;
 }
 
 /* V1.7: texto em cima, logo embaixo, os dois centralizados — troca a
