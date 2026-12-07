@@ -12,13 +12,14 @@
   var fechar = modal.querySelector('.video-modal__close');
   var gatilho = null;
   var urlDeEmbed = window.VulpesHelpers.urlDeEmbed;
+  var t = window.VulpesHelpers.t;
 
   function abrir(url, origem) {
     if (!url) return;
     gatilho = origem;
     var embed = urlDeEmbed(url);
     frame.innerHTML = embed
-      ? '<iframe src="' + embed + '" title="Vídeo do projeto" ' +
+      ? '<iframe src="' + embed + '" title="' + t('Vídeo do projeto', 'Project video') + '" ' +
         'allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>'
       : '<video src="' + url + '" controls autoplay playsinline></video>';
     modal.classList.add('is-open');

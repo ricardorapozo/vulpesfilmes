@@ -29,7 +29,11 @@ export async function onRequest(context) {
   const { request, next, env } = context;
   const url = new URL(request.url);
 
-  if (url.pathname !== '/projeto') {
+  /* V1.23: `/en/projeto` é a mesma página em inglês — mesmo JSON,
+     `titulo_en` no lugar de `titulo` (cai pro português se não houver)
+     e descrição padrão traduzida. */
+  const en = url.pathname === '/en/projeto';
+  if (url.pathname !== '/projeto' && !en) {
     return next();
   }
 
@@ -48,7 +52,7 @@ export async function onRequest(context) {
   }
   if (!projeto) return response;
 
-  var nome = projeto.titulo.replace(/\n/g, ' ');
+  var nome = ((en && projeto.titulo_en) || projeto.titulo).replace(/\n/g, ' ');
   /* `tituloCompleto` (com "— vulpesfilmes") só pro <title> da aba —
      lá faz sentido, não tem mais nada na tela dizendo de qual site é.
      `og:title`/`twitter:title` usam só `nome` (V1.18.11): o card já
@@ -65,7 +69,7 @@ export async function onRequest(context) {
      compartilhamento pede — inconsistente de projeto pra projeto.
      Texto trocado na V1.18.10 (era "Vulpes - estratégia, direção e
      pós-produção."). */
-  var descricao = 'Vulpes — do pensamento à imagem.';
+  var descricao = en ? 'Vulpes — from thought to image.' : 'Vulpes — do pensamento à imagem.';
 
   /* Poster por projeto (V1.14+, ver Pendências no PROJETO.md): alguns
      projetos ainda não têm arquivo de poster, só o campo vazio no

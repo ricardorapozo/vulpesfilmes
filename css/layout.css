@@ -86,6 +86,11 @@
   color: var(--ink-60);
 }
 
+/* V1.23: versão em inglês (/en/) */
+:lang(en) .media.is-missing::before {
+  content: 'media in production';
+}
+
 .media video,
 .media img {
   width: 100%;

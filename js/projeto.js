@@ -39,6 +39,7 @@
 
   var escapar = window.VulpesHelpers.escapar;
   var urlDeEmbed = window.VulpesHelpers.urlDeEmbed;
+  var t = window.VulpesHelpers.t;
 
   /* Iframe (YouTube/Vimeo, com autoplay) quando dá pra converter o link;
      senão (mp4 local) um <video> de verdade, com controles — mesma
@@ -56,7 +57,7 @@
     if (!p.video) return '';
     var embed = urlDeEmbed(p.video);
     if (embed) {
-      return '<iframe src="' + escapar(embed) + '" title="Vídeo de ' + escapar(nome) + '" ' +
+      return '<iframe src="' + escapar(embed) + '" title="' + t('Vídeo de ', 'Video: ') + escapar(nome) + '" ' +
              'allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="eager"></iframe>';
     }
     return '<video src="' + escapar(p.video) + '" controls autoplay playsinline></video>';
@@ -68,7 +69,7 @@
 
     if (!p) {
       document.documentElement.classList.remove('is-projeto-sem-galeria');
-      main.innerHTML = '<p class="feed__erro">Projeto não encontrado.</p>';
+      main.innerHTML = '<p class="feed__erro">' + t('Projeto não encontrado.', 'Project not found.') + '</p>';
       document.dispatchEvent(new CustomEvent('feed:pronto'));
       return;
     }
@@ -97,7 +98,7 @@
           return '<a href="' + escapar(d.slug) + '.html">' + escapar(d.nome) + '</a>';
         });
         barraHTML += (links.length > 1
-          ? links.slice(0, -1).join(', ') + ' e ' + links[links.length - 1]
+          ? links.slice(0, -1).join(', ') + t(' e ', ' and ') + links[links.length - 1]
           : links[0]) + ': ';
       }
       barraHTML += escapar(nome);
@@ -115,7 +116,7 @@
          `photo-modal.js` já ignora o atributo nesse caso. */
       html += '<div class="galeria-fotos" data-video="' + escapar(p.video || '') + '">';
       p.galeria.forEach(function (foto, i) {
-        var alt = foto.alt || (nome + ', foto ' + (i + 1));
+        var alt = foto.alt || (nome + t(', foto ', ', photo ') + (i + 1));
         html += '<div class="galeria-fotos__item"><img src="' + escapar(foto.src) + '" alt="' + escapar(alt) + '" loading="lazy"></div>';
       });
       html += '</div>';

@@ -30,7 +30,10 @@
     raiz.classList.toggle('is-overlay-open', algum);
     if (main) main.inert = algum;
     burger.setAttribute('aria-expanded', menu && menu.classList.contains('is-open') ? 'true' : 'false');
-    burger.setAttribute('aria-label', menu && menu.classList.contains('is-open') ? 'Fechar menu' : 'Abrir menu');
+    var en = /^en/i.test(raiz.lang); /* V1.23 — sem helpers.js aqui (a 404 não carrega) */
+    burger.setAttribute('aria-label', menu && menu.classList.contains('is-open')
+      ? (en ? 'Close menu' : 'Fechar menu')
+      : (en ? 'Open menu' : 'Abrir menu'));
     paineis.forEach(function (p) {
       var aberto = p.classList.contains('is-open');
       p.inert = !aberto;

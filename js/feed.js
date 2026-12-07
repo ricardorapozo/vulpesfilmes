@@ -13,6 +13,7 @@
 (function () {
   var escapar = window.VulpesHelpers.escapar;
   var midiaHTML = window.VulpesHelpers.midiaHTML;
+  var t = window.VulpesHelpers.t;
 
   function slidesDoCarrossel(p) {
     if (p.galeria && p.galeria.length) {
@@ -40,7 +41,7 @@
 
     if (carrossel) {
       html += '<div class="media media--carousel">';
-      html +=   '<button class="arrow arrow--prev" aria-label="Item anterior da galeria" hidden>&#8592;</button>';
+      html +=   '<button class="arrow arrow--prev" aria-label="' + t('Item anterior da galeria', 'Previous gallery item') + '" hidden>&#8592;</button>';
       html +=   '<div class="track">';
       slidesDoCarrossel(p).forEach(function (m) {
         html += '<div class="slide" style="--placeholder:' + escapar(p.placeholder) + '">';
@@ -48,23 +49,23 @@
           /* Slide de vídeo: clique abre o vídeo de verdade no modal —
              mesmo alvo invisível de .media__play, sem ícone (V8). */
           if (p.video) {
-            html += '<button class="media__play" data-video="' + escapar(p.video) + '" aria-label="Assistir vídeo de ' + nome + '"></button>';
+            html += '<button class="media__play" data-video="' + escapar(p.video) + '" aria-label="' + t('Assistir vídeo de ', 'Watch video: ') + nome + '"></button>';
           }
         } else {
           /* Slide de foto: clique abre a página do projeto, igual ao título. */
-          html += '<a class="slide__link" href="' + link + '" aria-label="Abrir projeto ' + nome + '"></a>';
+          html += '<a class="slide__link" href="' + link + '" aria-label="' + t('Abrir projeto ', 'Open project: ') + nome + '"></a>';
         }
         html += midiaHTML(m, p.placeholder) + '</div>';
       });
       html +=   '</div>';
-      html +=   '<button class="arrow arrow--next" aria-label="Próximo item da galeria">&#8594;</button>';
+      html +=   '<button class="arrow arrow--next" aria-label="' + t('Próximo item da galeria', 'Next gallery item') + '">&#8594;</button>';
       html += '</div>';
     } else {
       html += '<div class="media" style="--placeholder:' + p.placeholder + '">';
       /* Sem ícone de play (V8): a mídia inteira vira o alvo de clique,
          sem indicação visual — só quando o projeto tem vídeo de verdade. */
       if (p.video) {
-        html += '<button class="media__play" data-video="' + escapar(p.video) + '" aria-label="Assistir vídeo de ' + nome + '"></button>';
+        html += '<button class="media__play" data-video="' + escapar(p.video) + '" aria-label="' + t('Assistir vídeo de ', 'Watch video: ') + nome + '"></button>';
       }
       html += midiaHTML(p.midia[0], p.placeholder) + '</div>';
     }

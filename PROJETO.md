@@ -1,6 +1,6 @@
 # vulpesfilmes — documento do projeto
 
-**Versão 1.22.1.** Site no ar em produção — `vulpesfilmes.com` é o domínio
+**Versão 1.23.** Site no ar em produção — `vulpesfilmes.com` é o domínio
 principal, `vulpesfilmes.com.br` redireciona pra ele. Saiu do beta:
 `0.01` até `0.17.1` foram o desenvolvimento antes do primeiro deploy;
 daqui pra frente, mudanças pedidas em uma mesma leva viram uma versão
@@ -5508,3 +5508,67 @@ patch."
   arquivo, e o Cloudflare serve mídia com `max-age=14400` — sem mudar a
   URL, quem já viu o loop antigo poderia continuar vendo ele por até 4h.
 - Rodapé: `v1.22` → `v1.22.1`.
+
+### 1.23
+
+Pedido: versão em inglês (UK) do site — "Site todo, em /en/, você
+traduz e eu reviso". Decidido antes, na conversa: pasta `/en/` (não
+subdomínio), sem troca automática de idioma pelo navegador (quem escolhe
+é o visitante, pelo link PT/EN), títulos de jobs traduzidos mantendo
+nomes próprios (ApexBrasil, Gut São Paulo, Dossiê Anônimo, Instituto
+Votorantim…). **Traduções aguardando revisão do usuário.**
+
+- **`/en/`: cópia das 6 páginas** (`index`, `projeto`, `ricardo-rapozo`,
+  `daniela-luquini`, `time`, `404`) com `lang="en-GB"`, textos em inglês
+  britânico e `og:locale` `en_GB`. Assets (`css/`, `js/`, `media/`) com
+  caminho absoluto (`/css/…`) — relativo, dentro de `/en/`, apontaria
+  pra `/en/css/…`. Links entre páginas continuam relativos, então ficam
+  dentro de `/en/`. A 404 em inglês é servida pelo Cloudflare Pages pra
+  rotas inexistentes dentro de `/en/` (ele usa o `404.html` mais
+  próximo na árvore de pastas).
+- **Bio da Daniela em inglês** adaptada do texto original dela em
+  inglês (que já existia em `js/diretores.js`, em primeira pessoa),
+  passada pra terceira pessoa como o resto do site, com os mesmos 3
+  parágrafos da versão em português. O parágrafo de abertura do
+  original ("Based in the UK, I am a photographer…") também não está
+  no português — ficou de fora nas duas.
+- **Um JS só pros dois idiomas.** `js/helpers.js` lê o `lang` do
+  `<html>` e exporta `EN`, `t(pt, en)` e `raiz` (`'/'` em inglês, `''`
+  em português). Textos montados por JS (aria-labels do feed, "Vídeo
+  de…", " e " entre diretores, "Projeto não encontrado.", título dos
+  iframes, aria do burger em `panel.js` — que confere o `lang` direto,
+  porque a 404 não carrega `helpers.js`) passam por `t()`.
+  `css/layout.css` ganhou `:lang(en)` pro "mídia em produção".
+- **`projetos.json`: campo `titulo_en` em todos os jobs.**
+  `js/projetos.js` (`localizar()`) troca `titulo` por `titulo_en` em
+  inglês (sem ele, fica o português), gera os `alt` em inglês a partir
+  do título ("<título>, photo N" / "<título>, looping video") e põe o
+  prefixo `raiz` nos caminhos de mídia. **Regra: todo job novo entra
+  com `titulo_en`.**
+- **`functions/_middleware.js`** também reescreve as tags de
+  compartilhamento de `/en/projeto`, com `titulo_en` e a descrição
+  "Vulpes — from thought to image."
+- **Link de idioma**: "english"/"português" no menu (ao lado de
+  instagram, mesma `.social`) e "English"/"Português" no rodapé
+  (`.rodape-idioma`, embaixo do e-mail). Aponta pra mesma página no
+  outro idioma. A página de projeto não tem link de idioma — ela não
+  tem menu nem rodapé.
+- **`hreflang`** (pt-BR, en-GB, x-default → português) no `<head>` da
+  home, das páginas de diretor e do time, nos dois idiomas.
+- **Scripts e CSS alterados ganharam `?v=1.23`** em todas as páginas
+  (`helpers`, `projetos`, `feed`, `projeto`, `video-modal`,
+  `photo-modal`, `panel`, `layout.css`) — mesma lição da V1.22: sem
+  mudar a URL, o navegador misturaria HTML novo com JS velho por até
+  4h.
+- **Regra daqui pra frente: toda mudança de texto fixo em uma página
+  vale pras duas versões** (raiz e `/en/`).
+- Rodapé: `v1.22.1` → `v1.23`.
+- Verificado em servidor local: `/en/` com os 9 jobs em inglês, menu,
+  rodapé e "Quem somos" traduzidos, link "português" apontando pra
+  raiz; `/en/projeto.html?slug=cbcc-2026` com título, barra "Ricardo
+  Rapozo and Daniela Luquini: …", iframe e 4 fotos carregando de
+  `/media/…`; `/en/daniela-luquini.html#bio` com abas "work"/"bio",
+  bio e retrato; `/en/time.html` e `/en/404.html` traduzidas; versão
+  em português sem mudança visível além do link "english". **Não
+  verificado localmente: o middleware em `/en/projeto`** (wrangler não
+  está instalado) — conferir no deploy.

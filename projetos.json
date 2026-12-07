@@ -2,6 +2,7 @@
   {
     "slug": "sial-2026",
     "titulo": "Sial 2026 para ApexBrasil",
+    "titulo_en": "Sial 2026 for ApexBrasil",
     "cliente": "ApexBrasil",
     "ano": 2026,
     "data": "2026-10-29",
@@ -31,6 +32,7 @@
   {
     "slug": "spaten-fight-night",
     "titulo": "Spaten Fight Night, case pitch para Gut São Paulo",
+    "titulo_en": "Spaten Fight Night, pitch case for Gut São Paulo",
     "cliente": "Gut São Paulo",
     "ano": 2026,
     "data": "2026-09-08",
@@ -57,6 +59,7 @@
   {
     "slug": "cbcc-2026",
     "titulo": "Conferência Brasileira de Carbono 2026 para Aliança Brasil NBS",
+    "titulo_en": "Brazilian Carbon Conference 2026 for Aliança Brasil NBS",
     "cliente": "",
     "ano": 2026,
     "data": "2026-09-01",
@@ -82,6 +85,7 @@
   {
     "slug": "dancebook-brasil",
     "titulo": "Dancebook Brasil, Gold Lion Design 2026, para Lovely",
+    "titulo_en": "Dancebook Brasil, Gold Lion Design 2026, for Lovely",
     "cliente": "LOVELY",
     "ano": 2025,
     "data": "2026-08-25",
@@ -106,6 +110,7 @@
   {
     "slug": "gree-smartwind-brasil",
     "titulo": "Smartwind para Gree",
+    "titulo_en": "Smartwind for Gree",
     "cliente": "",
     "ano": 2025,
     "data": "2026-08-18",
@@ -126,6 +131,7 @@
   {
     "slug": "minidoc-cop30-embrapa",
     "titulo": "Mini-doc COP 30 para EMBRAPA",
+    "titulo_en": "COP 30 mini-doc for EMBRAPA",
     "cliente": "EMBRAPA",
     "ano": 2026,
     "data": "2026-08-15",
@@ -146,6 +152,7 @@
   {
     "slug": "global-renewable-alliance-cop30",
     "titulo": "COP30/UN Conference for Global Renewable Alliance",
+    "titulo_en": "COP30/UN Conference for Global Renewable Alliance",
     "cliente": "",
     "ano": 2025,
     "data": "2026-08-11",
@@ -166,6 +173,7 @@
   {
     "slug": "dossie-anonimo",
     "titulo": "O Mistério da Ilha dos Caranguejos para Dossiê Anônimo",
+    "titulo_en": "The Mystery of Crab Island for Dossiê Anônimo",
     "cliente": "",
     "ano": 2025,
     "data": "2026-08-04",
@@ -186,6 +194,7 @@
   {
     "slug": "historias-do-brasil-redes",
     "titulo": "Histórias do Brasil para Projeto ReDes do Instituto Votorantim",
+    "titulo_en": "Stories of Brazil for the ReDes Project, Instituto Votorantim",
     "cliente": "Instituto Votorantim",
     "ano": 2026,
     "data": "2026-07-28",

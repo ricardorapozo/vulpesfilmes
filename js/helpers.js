@@ -2,6 +2,16 @@
    projeto.js (página individual do projeto), pra não duplicar a lógica de
    escape e de montagem de <img>/<video>. */
 (function () {
+  /* V1.23: versão em inglês (UK) em /en/. O idioma vem do `lang` do
+     <html> de cada página — `pt-BR` na raiz, `en-GB` em /en/ — e não de
+     detecção do navegador: quem escolhe é o visitante, pelo link
+     PT/EN. `t(pt, en)` devolve o texto do idioma da página; `raiz` é o
+     prefixo das mídias de projetos.json (caminhos relativos à raiz do
+     site, que dentro de /en/ apontariam pra /en/media/…). */
+  var EN = /^en/i.test(document.documentElement.lang);
+  function t(pt, en) { return EN ? en : pt; }
+  var raiz = EN ? '/' : '';
+
   function escapar(valor) {
     return String(valor || '').replace(/[&<>"']/g, function (caractere) {
       return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[caractere];
@@ -50,5 +60,5 @@
     return null;
   }
 
-  window.VulpesHelpers = { escapar: escapar, midiaHTML: midiaHTML, urlDeEmbed: urlDeEmbed };
+  window.VulpesHelpers = { escapar: escapar, midiaHTML: midiaHTML, urlDeEmbed: urlDeEmbed, EN: EN, t: t, raiz: raiz };
 })();

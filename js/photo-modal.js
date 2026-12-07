@@ -28,6 +28,7 @@
   var next = modal.querySelector('.arrow--next');
   var escapar = window.VulpesHelpers.escapar;
   var urlDeEmbed = window.VulpesHelpers.urlDeEmbed;
+  var t = window.VulpesHelpers.t;
 
   var fotos = [];
   var indice = 0;
@@ -45,7 +46,7 @@
       videoEl.hidden = false;
       var embed = urlDeEmbed(slide.url, false);
       videoEl.innerHTML = embed
-        ? '<iframe src="' + escapar(embed) + '" title="Vídeo do projeto" ' +
+        ? '<iframe src="' + escapar(embed) + '" title="' + t('Vídeo do projeto', 'Project video') + '" ' +
           'allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>'
         : '<video src="' + escapar(slide.url) + '" controls playsinline></video>';
       return;
