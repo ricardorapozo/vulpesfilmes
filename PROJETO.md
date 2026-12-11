@@ -5644,6 +5644,10 @@ um botão Dark/Light para ser selecionado no menu."
   (atual cheio, `aria-pressed="true"`; o outro com opacidade .45); some
   junto quando o submenu de diretores abre. São `<button
   data-tema>`, não links.
+  Também no **rodapé** (pedido do mesmo dia: "coloque a opção de cor
+  no rodapé também"), linha abaixo do "PT | EN" em `.rodape-col` das 8
+  páginas com rodapé (404 e projeto não têm). Os dois seletores ficam
+  sincronizados: `js/tema.js` atualiza todos os `[data-tema]`.
 - **`js/tema.js`** (novo, no `<head>` das 12 páginas, logo depois de
   `hue.js`): lê `localStorage` (`vulpes:tema`) e põe `data-theme` no
   `<html>` antes do primeiro quadro (sem piscar claro→escuro); clique
