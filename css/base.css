@@ -21,7 +21,7 @@
 }
 
 ::view-transition-image-pair(root) {
-  background-color: #fff;
+  background-color: var(--paper); /* V1.25: no tema escuro o "dip" é pro fundo escuro */
 }
 
 @keyframes dip-to-white-out {
@@ -229,6 +229,12 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   transition: transform .3s var(--ease-out), opacity .2s linear;
 }
 
+/* V1.25: com o menu aberto, logo e burger ficam por cima do painel, não
+   do fundo colorido — usam a cor de texto do painel (no tema escuro,
+   clara sobre o painel escuro; no claro, preto como sempre). */
+html:has(.panel--menu.is-open) .logo { color: var(--panel-ink); }
+html:has(.panel--menu.is-open) .burger span { background: var(--panel-ink); }
+
 .burger[aria-expanded='true'] span:nth-child(1) { transform: translateY(9px) rotate(45deg); }
 .burger[aria-expanded='true'] span:nth-child(2) { opacity: 0; }
 .burger[aria-expanded='true'] span:nth-child(3) { transform: translateY(-9px) rotate(-45deg); }
@@ -253,6 +259,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   right: 0;
   z-index: var(--z-panel);
   background: var(--panel-bg);
+  color: var(--panel-ink);
   padding: calc(var(--logo-clearance) + 14px) var(--gutter) var(--gutter);
   transition: transform var(--t-panel) var(--ease-out);
   overflow: hidden;
@@ -307,9 +314,11 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .panel--menu.is-directors-open > ul > li > a,
 .panel--menu.is-directors-open > .social,
 .panel--menu.is-directors-open > .idioma,
+.panel--menu.is-directors-open > .tema,
 .panel--menu:has(.menu-toggle[aria-expanded='true']) > ul > li > a,
 .panel--menu:has(.menu-toggle[aria-expanded='true']) > .social,
-.panel--menu:has(.menu-toggle[aria-expanded='true']) > .idioma {
+.panel--menu:has(.menu-toggle[aria-expanded='true']) > .idioma,
+.panel--menu:has(.menu-toggle[aria-expanded='true']) > .tema {
   display: none;
 }
 
@@ -399,27 +408,37 @@ html.is-photo-open .projeto-voltar { display: none; }
    solto ao lado do instagram "parece que vai entrar alguma piada"), e
    dentro de `.rodape-col` no rodapé. Opacidade em vez de cor: funciona
    igual sobre o `--hue` do menu e sobre o preto do rodapé. */
-.idioma {
+.idioma,
+.tema {
   display: flex;
   align-items: baseline;
   gap: .45em;
 }
 
-.panel--menu .idioma {
+.panel--menu .idioma,
+.panel--menu .tema {
   margin-top: 10px;
   font-variation-settings: 'wdth' 175, 'wght' 600;
   font-size: 19px;
 }
 
 .idioma a,
-.idioma__sep {
+.idioma__sep,
+.tema [aria-pressed='false'] {
   opacity: .45;
 }
 
 .idioma a:hover,
-.idioma a:focus-visible {
+.idioma a:focus-visible,
+.tema button:hover,
+.tema button:focus-visible {
   opacity: 1;
 }
+
+/* V1.25: seletor de tema "claro | escuro" (js/tema.js) — mesma forma do
+   de idioma, linha logo abaixo dele no menu; o atual é o
+   `aria-pressed="true"`. */
+.panel--menu .tema { margin-top: 4px; }
 
 /* V1.7: texto em cima, logo embaixo, os dois centralizados — troca a
    disposição em linha (V14: logo ao lado do texto) por uma coluna,
@@ -450,6 +469,9 @@ html.is-photo-open .projeto-voltar { display: none; }
   width: clamp(220px, 22vw, 400px);
   height: auto;
 }
+
+/* V1.25: PNG preto com fundo transparente — branco sobre o painel escuro */
+html[data-theme="dark"] .about-content__logo { filter: invert(1); }
 
 /* V1.7: Newsreader pequeno e à esquerda vira Advent Pro grande e
    centralizado — pedido explícito de referência ("CRAVE A
@@ -795,7 +817,7 @@ footer p {
    absolute` e precisa de um ancestral posicionado pra ancorar no
    canto do PRÓPRIO rodapé, não da página inteira. */
 footer.footer-invertido {
-  background: var(--ink);
+  background: var(--footer-bg);
   color: var(--hue);
   display: flex;
   row-gap: 24px;

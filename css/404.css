@@ -119,6 +119,15 @@ html.is-overlay-open .erro-404__raposa {
   mix-blend-mode: multiply;
 }
 
+/* V1.25, tema escuro: o fundo branco do JPEG viraria um retângulo
+   claro sobre o fundo escuro. Invertida + `screen`, o branco vira preto
+   e some contra `--paper`; a raposa aparece como um negativo cinza.
+   Fora do "momento colorido" — lá vale a regra de cima, igual ao claro. */
+html[data-theme="dark"]:not(.is-overlay-open) .erro-404__raposa {
+  filter: grayscale(1) contrast(1.3) invert(1);
+  mix-blend-mode: screen;
+}
+
 @media (max-width: 820px) {
   .erro-404 { max-width: none; }
   .erro-404 h1 { font-size: clamp(56px, 20vw, 96px); }

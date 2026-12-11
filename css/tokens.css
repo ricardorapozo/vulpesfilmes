@@ -17,6 +17,12 @@
 
   /* painel de menu e quem somos */
   --panel-bg: #FFFFFF;
+  --panel-ink: #000000;
+
+  /* rodapé invertido: preto nos dois temas (V1.25, tema escuro) */
+  --footer-bg: #000000;
+
+  color-scheme: light;
 
   /* medidas */
   --gutter: clamp(18px, 3.4vw, 44px);
@@ -50,4 +56,28 @@
   --z-arrow: 5;
   --z-panel: 50;
   --z-chrome: 60;
+}
+
+/* Tema escuro (V1.25) — `data-theme="dark"` no <html>, posto por
+   js/tema.js (escolha do visitante no menu, guardada no navegador).
+   Só troca os tokens: quem usa `--paper`/`--ink`/`--panel-bg` acompanha
+   sozinho. `--paper` não é preto puro pelo mesmo motivo que o claro
+   não é branco puro, e assim o rodapé (`--footer-bg`, preto) continua
+   destacando do fundo. */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #141414;
+  --ink: #ECEAE6;
+  --ink-60: rgba(236, 234, 230, .6);
+  --panel-bg: #1E1E1E;
+  --panel-ink: #ECEAE6;
+}
+
+/* "O único momento barulhento do site" (painel aberto / 30s parado) é
+   igual nos dois temas: fundo `--hue` — sempre de luminância média-alta,
+   ver js/hue.js — com texto preto. Os painéis continuam escuros, com
+   `--panel-ink` próprio (ver `.panel` em base.css). */
+html[data-theme="dark"].is-overlay-open {
+  --ink: #000000;
+  --ink-60: rgba(0, 0, 0, .6);
 }

@@ -1,6 +1,6 @@
 # vulpesfilmes — documento do projeto
 
-**Versão 1.24.** Site no ar em produção — `vulpesfilmes.com` é o domínio
+**Versão 1.25.** Site no ar em produção — `vulpesfilmes.com` é o domínio
 principal, `vulpesfilmes.com.br` redireciona pra ele. Saiu do beta:
 `0.01` até `0.17.1` foram o desenvolvimento antes do primeiro deploy;
 daqui pra frente, mudanças pedidas em uma mesma leva viram uma versão
@@ -5607,3 +5607,55 @@ Renewable Alliance", com link do YouTube e o loop
   `/en/`, loop abrindo (`/media/…` em inglês), página de projeto com o
   embed do YouTube e barra "Ricardo Rapozo e Daniela Luquini: …",
   primeiro item da galeria de Daniela.
+
+### 1.25
+
+Pedido: "vamos fazer uma versão 'Dark Mode' da página. Quero que tenha
+um botão Dark/Light para ser selecionado no menu."
+
+- **Tema escuro só por tokens** (`css/tokens.css`):
+  `html[data-theme="dark"]` troca `--paper` (`#141414`), `--ink`
+  (`#ECEAE6`), `--ink-60`, `--panel-bg` (`#1E1E1E`) e o token novo
+  `--panel-ink`; `color-scheme: dark` (barras de rolagem e controles
+  nativos). Tudo que já usava esses tokens acompanha sozinho — feed,
+  página de projeto, lightbox, modal de vídeo, bios.
+- **O "momento barulhento" é igual nos dois temas**: com
+  `is-overlay-open` (painel aberto ou 30s parado) o fundo continua
+  `--hue` e `--ink` volta a ser preto (`html[data-theme="dark"].is-overlay-
+  open`) — as cores sorteadas são todas de luminância média-alta
+  (`js/hue.js`), texto claro sobre elas não lê. Os **painéis** (menu,
+  quem somos, contato) ficam escuros: `.panel` ganhou `color:
+  var(--panel-ink)`, e logo + burger usam `--panel-ink` enquanto o
+  menu está aberto (ficam por cima do painel, não do fundo colorido).
+  Assim, clicar em "escuro" no menu muda o painel na hora.
+- **Rodapé continua preto** nos dois temas: token novo `--footer-bg`
+  (`#000`) no lugar de `--ink` em `footer.footer-invertido` — senão ele
+  viraria claro no tema escuro. `#141414` do fundo é justamente pra
+  ele ainda destacar.
+- **Logo de "Quem somos"** (PNG preto, fundo transparente): `filter:
+  invert(1)` no escuro. **Raposinha da 404** (JPEG de fundo branco):
+  `grayscale + contrast + invert` com `mix-blend-mode: screen` no
+  escuro — o branco some contra o fundo e ela aparece como um negativo
+  cinza; no momento colorido vale a regra de sempre (V1.18.16).
+  "Dip to white" entre páginas agora é pro `--paper` (escuro no tema
+  escuro).
+- **Seletor "claro | escuro"** ("light | dark" em `/en/`): `<p
+  class="tema">` no menu, linha logo abaixo do "PT | EN", mesma forma
+  (atual cheio, `aria-pressed="true"`; o outro com opacidade .45); some
+  junto quando o submenu de diretores abre. São `<button
+  data-tema>`, não links.
+- **`js/tema.js`** (novo, no `<head>` das 12 páginas, logo depois de
+  `hue.js`): lê `localStorage` (`vulpes:tema`) e põe `data-theme` no
+  `<html>` antes do primeiro quadro (sem piscar claro→escuro); clique
+  nos botões por delegação no `document`. **Padrão é o claro**: o
+  sistema do visitante não decide sozinho, mesmo princípio do idioma
+  (V1.23). Sem `localStorage` (aba anônima/bloqueio), o tema vale só
+  pra página aberta.
+- `tokens.css`, `base.css` e `404.css` ganharam `?v=1.25`.
+- Rodapé: `v1.24` → `v1.25`.
+- Verificado em servidor local: claro idêntico ao anterior; clique em
+  "escuro" com o menu aberto troca o painel na hora; home, rodapé,
+  "Quem somos" (logo branco), `/en/daniela-luquini.html#bio` (escolha
+  mantida entre páginas e idiomas, "dark" marcado), página de projeto +
+  lightbox, 404 (raposa em negativo); volta pro claro guardada, com a
+  transição de fundo de sempre.
