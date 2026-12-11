@@ -1,6 +1,6 @@
 # vulpesfilmes — documento do projeto
 
-**Versão 1.23.** Site no ar em produção — `vulpesfilmes.com` é o domínio
+**Versão 1.24.** Site no ar em produção — `vulpesfilmes.com` é o domínio
 principal, `vulpesfilmes.com.br` redireciona pra ele. Saiu do beta:
 `0.01` até `0.17.1` foram o desenvolvimento antes do primeiro deploy;
 daqui pra frente, mudanças pedidas em uma mesma leva viram uma versão
@@ -5577,3 +5577,33 @@ Votorantim…). **Traduções aguardando revisão do usuário.**
   em português sem mudança visível além do link "english". **Não
   verificado localmente: o middleware em `/en/projeto`** (wrangler não
   está instalado) — conferir no deploy.
+
+### 1.24
+
+Pedido: "Vamos adicionar uma nova página, COP31/UN Conference for Global
+Renewable Alliance", com link do YouTube e o loop
+(`loopGRACOP31-1080p.mp4`).
+
+- **`global-renewable-alliance-cop31` adicionado a `projetos.json`**,
+  no topo (`data: "2026-12-11"`). Mesmo título nos dois idiomas
+  (`titulo_en` igual a `titulo`, que já é em inglês — como o da COP30).
+  Direção (Ricardo e Daniela), `registro: "documental"` e `cliente: ""`
+  copiados do job irmão `global-renewable-alliance-cop30` — não
+  confirmados pelo usuário. `ano: 2026`. Sem galeria → `tipo: "single"`
+  e página de projeto "só o player". Vídeo
+  `https://youtu.be/mqI7MO00FdE`.
+- **Loop `media/loops/loopGRA-COP31.mp4`**: já vinha 1080p H.264
+  (~10MB, 15,7s); só tirado o áudio e remuxado com `+faststart`
+  (`-c:v copy -an`), ~9,8MB.
+- **Poster `media/posters/gra-cop31.jpg`**: quadro dos 10s do loop
+  (logo "COP31 Türkiye"), 1920×1080. Não aparece no feed (o loop tem
+  prioridade, V13) — existe pro card de compartilhamento: sem poster
+  nem galeria, o middleware cairia no `previewVulpes.jpg` genérico.
+- `placeholder` (`#d78626`) é a cor média do PRIMEIRO quadro do loop
+  (o laranja de "DOUBLE DOWN"), não do poster — é o que fica na tela
+  enquanto o vídeo carrega.
+- Rodapé: `v1.23` → `v1.24` (8 páginas, raiz e `/en/`).
+- Verificado em servidor local: primeiro bloco da home em PT e em
+  `/en/`, loop abrindo (`/media/…` em inglês), página de projeto com o
+  embed do YouTube e barra "Ricardo Rapozo e Daniela Luquini: …",
+  primeiro item da galeria de Daniela.

@@ -1,5 +1,26 @@
 [
   {
+    "slug": "global-renewable-alliance-cop31",
+    "titulo": "COP31/UN Conference for Global Renewable Alliance",
+    "titulo_en": "COP31/UN Conference for Global Renewable Alliance",
+    "cliente": "",
+    "ano": 2026,
+    "data": "2026-12-11",
+    "registro": "documental",
+    "tipo": "single",
+    "diretor": ["ricardo-rapozo", "daniela-luquini"],
+    "video": "https://youtu.be/mqI7MO00FdE",
+    "placeholder": "#d78626",
+    "midia": [
+      {
+        "loop": "media/loops/loopGRA-COP31.mp4",
+        "poster": "media/posters/gra-cop31.jpg",
+        "alt": "COP31/UN Conference for Global Renewable Alliance, vídeo em loop"
+      }
+    ],
+    "galeria": []
+  },
+  {
     "slug": "sial-2026",
     "titulo": "Sial 2026 para ApexBrasil",
     "titulo_en": "Sial 2026 for ApexBrasil",
