@@ -73,11 +73,19 @@ html[data-theme="dark"] {
   --panel-ink: #ECEAE6;
 }
 
-/* "O único momento barulhento do site" (painel aberto / 30s parado) é
-   igual nos dois temas: fundo `--hue` — sempre de luminância média-alta,
-   ver js/hue.js — com texto preto. Os painéis continuam escuros, com
-   `--panel-ink` próprio (ver `.panel` em base.css). */
+/* "O único momento barulhento do site" (painel aberto / 30s parado) no
+   tema escuro (V1.25.1): o fundo NÃO clareia ("quando a cor apareça no
+   tema preto o BG não fique claro") — fica `--paper` escuro, sem grão,
+   e a cor sorteada vai pro TEXTO (mesma troca do rodapé invertido,
+   V1.17.3). As mídias continuam tingidas de `--hue` (multiply, igual ao
+   claro). Os painéis continuam escuros, com `--panel-ink` próprio (ver
+   `.panel` em base.css). */
 html[data-theme="dark"].is-overlay-open {
-  --ink: #000000;
-  --ink-60: rgba(0, 0, 0, .6);
+  --ink: var(--hue);
+  --ink-60: color-mix(in srgb, var(--hue) 60%, transparent);
+}
+
+html[data-theme="dark"].is-overlay-open body {
+  background-color: var(--paper);
+  background-image: none;
 }

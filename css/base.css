@@ -313,12 +313,10 @@ html:has(.panel--menu.is-open) .burger span { background: var(--panel-ink); }
 
 .panel--menu.is-directors-open > ul > li > a,
 .panel--menu.is-directors-open > .social,
-.panel--menu.is-directors-open > .idioma,
-.panel--menu.is-directors-open > .tema,
+.panel--menu.is-directors-open > .preferencias,
 .panel--menu:has(.menu-toggle[aria-expanded='true']) > ul > li > a,
 .panel--menu:has(.menu-toggle[aria-expanded='true']) > .social,
-.panel--menu:has(.menu-toggle[aria-expanded='true']) > .idioma,
-.panel--menu:has(.menu-toggle[aria-expanded='true']) > .tema {
+.panel--menu:has(.menu-toggle[aria-expanded='true']) > .preferencias {
   display: none;
 }
 
@@ -415,8 +413,7 @@ html.is-photo-open .projeto-voltar { display: none; }
   gap: .45em;
 }
 
-.panel--menu .idioma,
-.panel--menu .tema {
+.panel--menu .preferencias {
   margin-top: 10px;
   font-variation-settings: 'wdth' 175, 'wght' 600;
   font-size: 19px;
@@ -436,9 +433,17 @@ html.is-photo-open .projeto-voltar { display: none; }
 }
 
 /* V1.25: seletor de tema "claro | escuro" (js/tema.js) — mesma forma do
-   de idioma, linha logo abaixo dele no menu; o atual é o
-   `aria-pressed="true"`. */
-.panel--menu .tema { margin-top: 4px; }
+   de idioma, o atual é o `aria-pressed="true"`. Os dois ficam LADO A
+   LADO ("não coloque abaixo do PT | EN, coloque ao lado"), dentro de
+   `.preferencias`, no menu e no rodapé; quebram de linha sozinhos se
+   faltar espaço. */
+.preferencias {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 1.6em;
+  row-gap: 4px;
+}
 
 /* V1.7: texto em cima, logo embaixo, os dois centralizados — troca a
    disposição em linha (V14: logo ao lado do texto) por uma coluna,

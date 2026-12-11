@@ -1,6 +1,6 @@
 # vulpesfilmes — documento do projeto
 
-**Versão 1.25.** Site no ar em produção — `vulpesfilmes.com` é o domínio
+**Versão 1.25.1.** Site no ar em produção — `vulpesfilmes.com` é o domínio
 principal, `vulpesfilmes.com.br` redireciona pra ele. Saiu do beta:
 `0.01` até `0.17.1` foram o desenvolvimento antes do primeiro deploy;
 daqui pra frente, mudanças pedidas em uma mesma leva viram uma versão
@@ -5663,3 +5663,22 @@ um botão Dark/Light para ser selecionado no menu."
   mantida entre páginas e idiomas, "dark" marcado), página de projeto +
   lightbox, 404 (raposa em negativo); volta pro claro guardada, com a
   transição de fundo de sempre.
+
+### 1.25.1
+
+- **Seletores lado a lado**: "não coloque abaixo do PT | EN, coloque
+  ao lado". `<div class="preferencias">` agrupa `.idioma` e `.tema` em
+  linha (flex, `column-gap: 1.6em`, quebra sozinho se faltar espaço),
+  no menu (10 páginas) e no rodapé (8). A regra que esconde tudo com
+  o submenu de diretores aberto passou a mirar `.preferencias`.
+- **Momento colorido no tema escuro não clareia mais o fundo**:
+  "quando a cor apareça no tema preto o BG não fique claro". Com
+  `data-theme="dark"` + `is-overlay-open` (descanso de 30s ou painel
+  aberto), o fundo continua `--paper` escuro (sem grão) e `--ink` vira
+  `--hue` — o texto ganha a cor sorteada, mesma troca do rodapé. Mídias
+  continuam tingidas. Raposinha da 404 fica em negativo também nesse
+  momento (o `multiply` antigo a apagaria no fundo escuro). Tema claro
+  sem mudança.
+- `tokens.css`, `base.css`, `404.css` → `?v=1.25.1`; rodapé `v1.25.1`.
+- Verificado local: descanso e menu no escuro (fundo `#141414`, texto
+  na cor), 404 no escuro, claro inalterado, seletores lado a lado.
